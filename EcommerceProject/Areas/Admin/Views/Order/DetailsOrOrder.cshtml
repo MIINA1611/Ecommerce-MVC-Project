@@ -1,0 +1,210 @@
+﻿@model ShoppingCartVM
+@{
+    ViewBag.PageTitle = "Pickup Details";
+    ViewBag.CardTitle = "Order Detail";
+    ViewData["Title"] = "Orders";
+
+}
+<form asp-action="UpdateDetail" class="row g-3">
+
+    <div class="container mt-5">
+        <div class="row">
+
+            <!-- Left side: Pickup Details -->
+            <div class="col-md-7">
+                <h5>PickUp Details</h5>
+                <input asp-for="@Model.OrderHeader.Id" type="text" hidden class="form-control">
+                <input asp-for="@Model.OrderHeader.ApplicationUserId" type="text" hidden class="form-control">
+                <input asp-for="@Model.OrderHeader.ApplicationUser.FirstName" type="text" hidden class="form-control">
+                <input asp-for="@Model.OrderHeader.ApplicationUser.LastName" type="text" hidden class="form-control">
+                <input asp-for="@Model.OrderHeader.TotalPriced" type="text" hidden class="form-control">
+                <input asp-for="@Model.OrderHeader.ApplicationUser.Address" type="text" hidden class="form-control">
+                <input asp-for="@Model.OrderHeader.ApplicationUser.City" type="text" hidden class="form-control">
+                <input asp-for="@Model.OrderHeader.ApplicationUser.PhoneNumber" type="text" hidden class="form-control">
+                <div class="col-12">
+                    <label class="form-label" asp-for="@Model.OrderHeader.FirstName">First Name</label>
+                    <input asp-for="@Model.OrderHeader.FirstName" type="text" class="form-control">
+                    <span asp-validation-for="@Model.OrderHeader.FirstName" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label" asp-for="@Model.OrderHeader.LastName">Last Name</label>
+                    <input asp-for="@Model.OrderHeader.LastName" type="text" class="form-control">
+                    <span asp-validation-for="@Model.OrderHeader.LastName" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="OrderHeader.PhoneNumber" class="form-label">Phone</label>
+                    <input asp-for="OrderHeader.PhoneNumber" type="text" class="form-control">
+                    <span asp-validation-for="@Model.OrderHeader.PhoneNumber" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="OrderHeader.Address" class="form-label">Address</label>
+                    <input asp-for="OrderHeader.Address" type="text" class="form-control">
+                    <span asp-validation-for="@Model.OrderHeader.Address" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="OrderHeader.City" class="form-label">City</label>
+                    <input asp-for="OrderHeader.City" type="text" class="form-control">
+                    <span asp-validation-for="@Model.OrderHeader.City" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="OrderHeader.ApplicationUser.Email" class="form-label">Email</label>
+                    <input asp-for="OrderHeader.ApplicationUser.Email" readonly type="email" class="form-control">
+                </div>
+                <div class="col-12 mb-3">
+                    <label class="form-label fw-bold text-secondary">Order Date</label>
+                    <div class="p-2 border rounded bg-light">
+                        <span class="text-dark fw-semibold">
+                            @Model.OrderHeader.OrderDate.ToString("dd/MM/yyyy")
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="OrderHeader.Carrier" class="form-label">Carrier</label>
+                    <input asp-for="OrderHeader.Carrier" id="carrier" type="text" class="form-control">
+                    <span asp-validation-for="@Model.OrderHeader.Carrier" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="OrderHeader.TrackingNumber" class="form-label">Tracking Number</label>
+                    <input asp-for="OrderHeader.TrackingNumber" id="trackingnumber" type="text" class="form-control">
+                    <span asp-validation-for="@Model.OrderHeader.TrackingNumber" class="text-danger small"></span>
+                </div>
+                <div class="col-12 mb-3">
+                    <label class="form-label fw-bold text-secondary">Shipping Date</label>
+                    <div class="p-2 border rounded bg-light">
+                        <span class="text-dark fw-semibold">
+                            @Model.OrderHeader.ShippingDate
+                        </span>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <label asp-for="OrderHeader.SessionId" class="form-label">Session ID</label>
+                    <input asp-for="OrderHeader.SessionId" readonly type="text" class="form-control">
+                </div>
+                <div class="col-12">
+                    <label asp-for="OrderHeader.PaymentIntentId" class="form-label">Payment Intent ID</label>
+                    <input asp-for="OrderHeader.PaymentIntentId" readonly type="text" class="form-control">
+                </div>
+                <div class="col-12 mb-3">
+                    <label class="form-label fw-bold text-secondary">Payment Date</label>
+                    <div class="p-2 border rounded bg-light">
+                        <span class="text-dark fw-semibold">
+                            @Model.OrderHeader.PaymentDate
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="OrderHeader.PaymentStatus" class="form-label">Payment Status</label>
+                    <input asp-for="OrderHeader.PaymentStatus" type="text" class="form-control">
+                    <span asp-validation-for="@Model.OrderHeader.PaymentStatus" class="text-danger small"></span>
+                </div>
+                <br />
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary w-100">Submit Pickup Detail</button>
+                </div>
+            </div>
+
+            <!-- Right side: Order Summary -->
+            <div class="col-md-5">
+                <h5>Order Summary</h5>
+                <div class="card">
+                    <div class="card-body">
+                        <label class="btn btn-outline-primary w-100 mb-3">Order Status - @Model.OrderHeader.OrderStatus</label>
+
+                        <div class="card p-3 mb-3">
+                            @foreach (var item in Model.OrderDetails)
+                            {
+                                var totalPrice = item.Product.Price * item.Count;
+
+                                <div class="card mb-3 shadow-sm">
+                                    <div class="card-body">
+                                        <h6>@item.Product.Name</h6>
+                                        <p class="mb-1">Price: @item.Product.Price.ToString("C")</p>
+                                        <p class="mb-1">Quantity: @item.Count</p>
+                                        <p class="fw-bold text-primary">Total: $@(item.Product.Price * item.Count)</p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="d-flex justify-content-between bg-dark text-white p-2 rounded">
+                            <strong>TOTAL: @Model.OrderHeader.TotalPriced.ToString("C")</strong>
+                        </div>
+                        <br />
+                        <div>
+
+                            @if (Model.OrderHeader.OrderStatus == Helper.Approved)
+                            {
+                                <button type="submit" class="btn btn-primary"
+                                        formaction="@Url.Action("StartProcessing")">
+                                    Start Process
+                                </button>
+                            }
+
+                            @if (Model.OrderHeader.OrderStatus == Helper.InProcess)
+                            {
+                                <button type="submit" class="btn btn-success" onclick="return CheckItem()"
+                                        formaction="@Url.Action("StartShipping")">
+                                    Start Shipping
+                                </button>
+                            }
+                            @if ((Model.OrderHeader.OrderStatus != Helper.Cancelled || Model.OrderHeader.OrderStatus == Helper.Approved) && Model.OrderHeader.OrderStatus != Helper.Shipped)
+                            {
+                                <button type="submit" class="btn btn-danger"
+                                        formaction="@Url.Action("CancelOrder")">
+                                    Cancel Order
+                                </button>
+                            }
+                            else if (Model.OrderHeader.OrderStatus == Helper.Shipped)
+                            {
+                                <div class="alert alert-success text-center" role="alert">
+                                    <h1 class="h3 mb-0">✅ Order has Shipped</h1>
+                                </div>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</form>
+
+@* </body> *@
+@* </html> *@
+
+@section Scripts {
+    <script>
+
+        function CheckItem() {
+                if(document.getElementById("carrier").value == '')
+                {
+            Swal.fire({
+                title: "There is an error",
+                text: "Pleas Enter The Carrier",
+                icon: "warning",
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "OK"
+            });
+            return false;
+                }
+                    if(document.getElementById("trackingnumber").value == '')
+                    {
+                Swal.fire({
+                    title: "There is an error",
+                    text: "Pleas Enter Tracking Number",
+                    icon: "warning",
+                    confirmButtonColor: "#3085d6",
+                    cancelButtonColor: "#d33",
+                    confirmButtonText: "OK"
+                });
+                return false;
+                    }
+                    return true;
+        }
+    </script>
+}

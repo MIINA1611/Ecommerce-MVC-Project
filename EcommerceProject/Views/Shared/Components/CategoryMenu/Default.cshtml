@@ -1,0 +1,8 @@
+﻿@model IEnumerable<myShop.Domain.Models.Category>
+
+@foreach (var item in Model)
+{
+    <a asp-action="DetailCategory" asp-controller="Home" asp-area="Customer" asp-route-Id="@item.Id" class="dropdown-item">
+        @item.Name
+    </a>
+}

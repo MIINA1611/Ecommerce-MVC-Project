@@ -1,0 +1,30 @@
+﻿@page
+@model AccessDeniedModel
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="d-flex justify-content-center align-items-center" style="height:80vh;">
+    <div class="card shadow-lg text-center" style="max-width:400px; width:100%;">
+        <div class="card-header bg-danger text-white">
+            <h4>
+                <i class="fas fa-ban"></i> Access Denied
+            </h4>
+        </div>
+
+        <div class="card-body">
+            <p class="lead text-danger">
+                You do not have permission to access this page.
+            </p>
+
+            <p class="text-muted">
+                Please contact the administrator if you think this is a mistake.
+            </p>
+
+            <a asp-area="Customer" asp-controller="Home" asp-action="Index"
+               class="btn btn-outline-primary btn-block">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+        </div>
+    </div>
+</div>

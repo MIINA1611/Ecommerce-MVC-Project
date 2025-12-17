@@ -1,0 +1,80 @@
+﻿@model List<Category>
+
+@{
+    ViewBag.PageTitle = "Category Management";
+    ViewBag.CardTitle = "Categories List";
+    ViewData["Title"] = "Categories";
+}
+
+<div class="mb-3">
+    <a class="btn btn-primary" asp-action="Add" asp-controller="Category">
+        <i class="fas fa-plus"></i> Create New Category
+    </a>
+</div>
+
+<div class="table-responsive">
+    <table id="tableCategory" class="table table-bordered align-middle shadow-sm ">
+        <thead class="table-dark text-bold">
+            <tr>
+                <th style="width: 20%;">Category Name</th>
+                <th style="width: 60%;">Description</th>
+                <th style="width: 60%;">Image</th>
+                <th style="width: 20%;">Actions</th>
+            </tr>
+        </thead>
+        <tbody >
+
+                @foreach (var item in Model)
+                {
+                            <tr>
+                                <td class="fw-bold">@item.Name</td>
+                                <td>
+                                    <div class="description-box">
+                                @Html.Raw(item.Description)
+                                    </div>
+                                </td>
+                    <td>
+                        <img src="@($"{Helper.ImageSavedinPathCategory}/{item.ImageUrl}")"
+                             class="img-bordered img-circle"
+                             style="width:50px;height:50px;" />
+                    </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Edit" asp-controller="Category" asp-route-id="@item.Id"
+                                           class="btn btn-sm btn-warning" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <button type="button" class="btn btn-sm btn-danger"
+                                                onclick="Delete('@item.Id')" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+        <script src="/Modules/Categories.js"></script>
+}
+
+<style>
+    /* وصف مختصر ومنسق */
+    .description-box {
+        max-height: 80px; /* الطول الأقصى */
+        overflow: hidden; /* يخفي الزيادة */
+        text-overflow: ellipsis; /* يضيف ... لو الوصف طويل */
+        display: -webkit-box;
+        -webkit-line-clamp: 3; /* يحدد 3 سطور فقط */
+        -webkit-box-orient: vertical;
+        white-space: normal;
+    }
+
+    /* الشكل العام للجدول */
+    #tableCategory th,
+    #tableCategory td {
+        vertical-align: middle;
+    }
+</style>

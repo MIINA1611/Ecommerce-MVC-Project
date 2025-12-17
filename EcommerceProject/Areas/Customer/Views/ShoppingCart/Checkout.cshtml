@@ -1,0 +1,93 @@
+﻿  @model ShoppingCartVM
+   @using Microsoft.Extensions.Options
+  @inject IOptions<myShop.Domain.Models.StripeData> Strip
+<!-- Checkout Start -->
+<form asp-action="CheckOutPost" asp-controller="ShoppingCart" method="POST">
+    <div class="container-fluid">
+        <div class="row px-xl-5">
+            <div class="col-lg-8">
+                <h5 class="section-title position-relative text-uppercase mb-3"><span class="bg-secondary pr-3">Billing Address</span></h5>
+                <div class="bg-light p-30 mb-5">
+                    <div class="row">
+                        <input class="form-control" type="text" asp-for="@Model.OrderHeader.Id" hidden>
+
+                        <div class="col-md-12 form-group">
+                            <label>First Name</label>
+                            <input class="form-control" type="text" asp-for="@Model.OrderHeader.FirstName">
+                        </div>
+                        <div class="col-md-12 form-group">
+                            <label>Last Name</label>
+                            <input class="form-control" type="text" asp-for="@Model.OrderHeader.LastName">
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label>Mobile No</label>
+                            <input class="form-control" asp-for="@Model.OrderHeader.PhoneNumber" type="text">
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label>City</label>
+                            <input class="form-control" asp-for="@Model.OrderHeader.City" type="text">
+                        </div>
+                        <div class="col-md-12 form-group">
+                            <label>Address Line</label>
+                            <input class="form-control" type="text" asp-for="@Model.OrderHeader.Address" placeholder="123 Street">
+                        </div>
+                    </div>
+                </div>
+                <div class="collapse mb-5" id="shipping-address">
+                    <h5 class="section-title position-relative text-uppercase mb-3"><span class="bg-secondary pr-3">Shipping Address</span></h5>
+                    <div class="bg-light p-30">
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label>Full Name</label>
+                                <input class="form-control" type="text" placeholder="John">
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>E-mail</label>
+                                <input class="form-control" type="text" placeholder="example@email.com">
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>Mobile No</label>
+                                <input class="form-control" type="text" placeholder="+123 456 789">
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>Address Line 1</label>
+                                <input class="form-control" type="text" placeholder="123 Street">
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>City</label>
+                                <input class="form-control" type="text" placeholder="New York">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <h5 class="section-title position-relative text-uppercase mb-3"><span class="bg-secondary pr-3">Order Total</span></h5>
+                <div class="bg-light p-30 mb-5">
+                    <div class="border-bottom">
+                        <h6 class="mb-3">Products</h6>
+                        @foreach (var item in Model.ShoppingCarts)
+                        {
+                            <div class="d-flex justify-content-between">
+                                <p>@item.Product.Name</p>
+                                <p>$@(item.Product.Price)</p>
+                            </div>
+                        }
+
+                    </div>
+                    <div class="pt-2">
+                        <div class="d-flex justify-content-between mt-2">
+                            <h5>Total</h5>
+                            <h5>$@(Model.OrderHeader.TotalPriced)</h5>
+                        </div>
+                    </div>
+                    <div class="bg-light p-30">
+
+                        <button class="btn btn-block btn-primary font-weight-bold py-3" type="submit">Place Order</button>
+</form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Checkout End -->

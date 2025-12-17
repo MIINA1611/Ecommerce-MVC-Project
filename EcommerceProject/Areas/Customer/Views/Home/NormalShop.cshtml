@@ -1,0 +1,155 @@
+﻿@model ProductVM
+@using X.PagedList.Mvc.Core;
+@using X.PagedList;
+
+<!-- Products Start -->
+<style>
+    .product-item {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        overflow: hidden;
+        background: none; /* ✅ من غير خلفية */
+        border: none; /* ✅ من غير حواف */
+        box-shadow: none; /* ✅ من غير ظل */
+        padding: 10px 5px;
+    }
+
+    .product-img {
+        height: 280px;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 10px;
+    }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background-color: #fff;
+        }
+
+    .product-action {
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 5px;
+        opacity: 0;
+        transition: 0.3s;
+    }
+
+    .product-img:hover .product-action {
+        opacity: 1; /* ✅ يظهر عند hover */
+    }
+
+    /* ✅ تنظيم اسم المنتج زي أمازون */
+    .product-name {
+        min-height: 3.6em; /* يعيش سطرين بالضبط */
+        line-height: 1.2em;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2; /* يظهر سطرين */
+        -webkit-box-orient: vertical;
+        text-overflow: ellipsis;
+        font-size: 15px;
+        font-weight: 500;
+        color: #111;
+        text-align: left;
+        margin-bottom: 8px;
+    }
+
+    .product-price {
+        font-size: 16px;
+        font-weight: bold;
+        color: #111;
+    }
+
+    .product-oldprice {
+        font-size: 13px;
+        color: #999;
+        margin-left: 6px;
+        text-decoration: line-through;
+    }
+
+    .rating-stars small {
+        color: #ffa41c; /* نجوم أمازون */
+    }
+</style>
+
+<div class="container-fluid pt-3 pb-3">
+    <h2 class="section-title position-relative text-uppercase mx-xl-5 mb-4">
+        <span class="bg-secondary pr-3">Featured Products</span>
+    </h2>
+
+    <div class="row px-xl-5">
+        @foreach (var item in Model.Products)
+        {
+                <div class="col-lg-3 col-md-4 col-sm-6 pb-3">
+                    <div class="product-item">
+                        <!-- ✅ منطقة الصورة -->
+                        <div class="product-img position-relative">
+                            <a asp-action="Details"
+                               asp-area="Customer"
+                               asp-controller="Home"
+                               asp-route-id="@item.Id">
+                                <img class="img-fluid w-100"
+                                     src="~/ProductImages/@item.MainImage"
+                                     alt="@item.SummaryDescription">
+                            </a>
+                            <div class="product-action">
+                                <a class="btn btn-outline-dark btn-square"
+                                asp-area="Customer"
+                               asp-action="DisplayCart"
+                                   asp-controller="ShoppingCart">
+                                    <i class="fa fa-shopping-cart"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- ✅ التفاصيل -->
+                        <div class="py-2">
+                            <!-- اسم المنتج -->
+                            <a class="product-name text-decoration-none"
+                               asp-action="Details"
+                               asp-area="Customer"
+                               asp-controller="Home"
+                               asp-route-id="@item.Id">
+                            @item.Name
+                            </a>
+
+                            <!-- السعر -->
+                            <div class="d-flex align-items-baseline">
+                                <span class="product-price">$@item.Price</span>
+                                <span class="product-oldprice">$@item.DiscountPrice</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+        }
+    </div>
+
+    <!-- ✅ Pagination -->
+    <div class="d-flex justify-content-center mt-4">
+        @Html.PagedListPager(
+                          (IPagedList)Model.Products,
+                          page => Url.Action("Index", new { page }),
+                          new PagedListRenderOptions
+                 {
+                     DisplayLinkToFirstPage = PagedListDisplayMode.Always,
+                     DisplayLinkToLastPage = PagedListDisplayMode.Always,
+                     DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+                     DisplayLinkToNextPage = PagedListDisplayMode.Always,
+                     DisplayLinkToIndividualPages = true,
+                     MaximumPageNumbersToDisplay = 5,
+                     UlElementClasses = new[] { "pagination" },
+                     LiElementClasses = new[] { "page-item" },
+                     PageClasses = new[] { "page-link" }
+                 }
+                          )
+    </div>
+</div>
+<!-- Products End -->

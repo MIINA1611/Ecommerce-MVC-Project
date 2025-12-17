@@ -1,0 +1,15 @@
+D:\Backend dotnet\EcommerceProject\myShop.Domain\bin\Debug\net8.0\myShop.Domain.deps.json
+D:\Backend dotnet\EcommerceProject\myShop.Domain\bin\Debug\net8.0\myShop.Domain.dll
+D:\Backend dotnet\EcommerceProject\myShop.Domain\bin\Debug\net8.0\myShop.Domain.pdb
+D:\Backend dotnet\EcommerceProject\myShop.Domain\obj\Debug\net8.0\myShop.Domain.csproj.AssemblyReference.cache
+D:\Backend dotnet\EcommerceProject\myShop.Domain\obj\Debug\net8.0\myShop.Domain.Resources.Resource_en_HTML.resources
+D:\Backend dotnet\EcommerceProject\myShop.Domain\obj\Debug\net8.0\myShop.Domain.Resources.Resource_en_Models.resources
+D:\Backend dotnet\EcommerceProject\myShop.Domain\obj\Debug\net8.0\myShop.Domain.csproj.GenerateResource.cache
+D:\Backend dotnet\EcommerceProject\myShop.Domain\obj\Debug\net8.0\myShop.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\Backend dotnet\EcommerceProject\myShop.Domain\obj\Debug\net8.0\myShop.Domain.AssemblyInfoInputs.cache
+D:\Backend dotnet\EcommerceProject\myShop.Domain\obj\Debug\net8.0\myShop.Domain.AssemblyInfo.cs
+D:\Backend dotnet\EcommerceProject\myShop.Domain\obj\Debug\net8.0\myShop.Domain.csproj.CoreCompileInputs.cache
+D:\Backend dotnet\EcommerceProject\myShop.Domain\obj\Debug\net8.0\myShop.Domain.dll
+D:\Backend dotnet\EcommerceProject\myShop.Domain\obj\Debug\net8.0\refint\myShop.Domain.dll
+D:\Backend dotnet\EcommerceProject\myShop.Domain\obj\Debug\net8.0\myShop.Domain.pdb
+D:\Backend dotnet\EcommerceProject\myShop.Domain\obj\Debug\net8.0\ref\myShop.Domain.dll

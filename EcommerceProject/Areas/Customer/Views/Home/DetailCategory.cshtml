@@ -1,0 +1,147 @@
+﻿@using X.PagedList.Mvc.Core
+@using X.PagedList;
+@model ProductVM
+
+<!-- Products Start -->
+<style>
+    .product-item {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        overflow: hidden;
+        border-radius: 10px;
+        background: none; /* Flat look */
+        border: none;
+        box-shadow: none;
+        padding: 10px;
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    }
+
+        .product-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+        }
+
+    .product-img {
+        height: 280px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #fff;
+        margin-bottom: 12px;
+    }
+
+        .product-img img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+    .product-action {
+        position: absolute;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 6px;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .product-img:hover .product-action {
+        opacity: 1;
+    }
+
+    /* ✅ اسم المنتج */
+    .product-name {
+        min-height: 3.6em; /* سطرين فقط */
+        line-height: 1.2em;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        text-overflow: ellipsis;
+        font-size: 15px;
+        font-weight: 500;
+        color: #111;
+        text-align: left;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    .product-price {
+        font-size: 16px;
+        font-weight: bold;
+        color: #111;
+    }
+
+    .product-oldprice {
+        font-size: 13px;
+        color: #999;
+        margin-left: 5px;
+        text-decoration: line-through;
+    }
+
+    .rating-stars small {
+        color: #ffa41c; /* نجوم أمازون */
+    }
+</style>
+
+<div class="container-fluid pt-5 pb-3">
+    <h2 class="section-title position-relative text-uppercase mx-xl-5 mb-4">
+        <span class="bg-secondary pr-3">Featured Products</span>
+    </h2>
+    <div class="row px-xl-5">
+        @foreach (var item in Model.Products)
+        {
+            <div class="col-lg-3 col-md-4 col-sm-6 pb-3">
+                <div class="product-item">
+                    <div class="product-img position-relative">
+                        <img class="img-fluid w-100" src="~/ProductImages/@item.MainImage" alt="@item.SummaryDescription">
+                        <div class="product-action">
+                            <a class="btn btn-outline-dark btn-square" asp-area="Customer" asp-action="DisplayCart" asp-controller="ShoppingCart">
+                                <i class="fa fa-shopping-cart"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="py-2">
+                        <!-- ✅ الاسم منظم -->
+                        <a class="product-name text-decoration-none"
+                           asp-action="Details"
+                           asp-area="Customer"
+                           asp-controller="Home"
+                           asp-route-id="@item.Id">
+                            @item.Name
+                        </a>
+
+                        <!-- ✅ السعر -->
+                        <div class="d-flex align-items-baseline">
+                            <span class="product-price">$@item.Price</span>
+                            <span class="product-oldprice">$@item.DiscountPrice</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="d-flex justify-content-center mt-4">
+        @Html.PagedListPager(
+                 (IPagedList)Model.Products,
+                 page => Url.Action("DetailCategory", new { page }),
+                 new PagedListRenderOptions
+        {
+            DisplayLinkToFirstPage = PagedListDisplayMode.Always,
+            DisplayLinkToLastPage = PagedListDisplayMode.Always,
+            DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+            DisplayLinkToNextPage = PagedListDisplayMode.Always,
+            DisplayLinkToIndividualPages = true,
+            MaximumPageNumbersToDisplay = 5,
+            UlElementClasses = new[] { "pagination" },
+            LiElementClasses = new[] { "page-item" },
+            PageClasses = new[] { "page-link" }
+        }
+                 )
+    </div>
+</div>
+<!-- Products End -->

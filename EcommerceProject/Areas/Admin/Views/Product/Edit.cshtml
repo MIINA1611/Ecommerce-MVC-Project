@@ -1,0 +1,308 @@
+﻿@model ProductVM
+
+@{
+    ViewBag.PageTitle = "Product Management";
+    ViewBag.CardTitle = "Edit Product";
+    ViewData["Title"] = "Edit";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">
+                        <i class="fas fa-edit me-2"></i>
+                        Edit Product
+                    </h4>
+                </div>
+
+                <div class="card-body">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8 col-lg-6">
+
+                            <form asp-action="SaveEdit"
+                                  asp-controller="Product"
+                                  asp-area="Admin"
+                                  method="post"
+                                  enctype="multipart/form-data"
+                                  asp-route-id="@Model.NewProduct.Id">
+                                <div asp-validation-summary="All" class="alert alert-danger" role="alert" style="display: none;"></div>
+
+                                <!-- Hidden keys -->
+                                <input asp-for="@Model.NewProduct.Id" type="hidden" />
+                                <input asp-for="@Model.NewProduct.MainImage" type="hidden" />
+
+                                <!-- Name -->
+                                <div class="mb-3">
+                                    <label asp-for="@Model.NewProduct.Name" class="form-label fw-bold">Product Name</label>
+                                    <input asp-for="@Model.NewProduct.Name" class="form-control" placeholder="Enter product name" />
+                                    <span asp-validation-for="@Model.NewProduct.Name" class="text-danger small"></span>
+                                </div>
+
+                                <!-- Summary -->
+                                <div class="mb-3">
+                                    <label asp-for="@Model.NewProduct.SummaryDescription" class="form-label fw-bold">Summary</label>
+                                    <textarea asp-for="@Model.NewProduct.SummaryDescription"
+                                              id="summary-editor-edit"
+                                              class="form-control"
+                                              rows="3"></textarea>
+                                    <span asp-validation-for="@Model.NewProduct.SummaryDescription" class="text-danger small"></span>
+                                </div>
+
+                                <!-- Full -->
+                                <div class="mb-3">
+                                    <label asp-for="@Model.NewProduct.FullDescription" class="form-label fw-bold">Full Description</label>
+                                    <textarea asp-for="@Model.NewProduct.FullDescription"
+                                              id="full-editor-edit"
+                                              class="form-control"
+                                              rows="4"></textarea>
+                                    <span asp-validation-for="@Model.NewProduct.FullDescription" class="text-danger small"></span>
+                                </div>
+
+                                <!-- Price -->
+                                <div class="mb-3">
+                                    <label asp-for="@Model.NewProduct.Price" class="form-label fw-bold">Price</label>
+                                    <input asp-for="@Model.NewProduct.Price" class="form-control" />
+                                    <span asp-validation-for="@Model.NewProduct.Price" class="text-danger small"></span>
+                                </div>
+
+                                <!-- Discount -->
+                                <div class="mb-3">
+                                    <label asp-for="@Model.NewProduct.DiscountPrice" class="form-label fw-bold">Discount Price</label>
+                                    <input asp-for="@Model.NewProduct.DiscountPrice" class="form-control" />
+                                    <span asp-validation-for="@Model.NewProduct.DiscountPrice" class="text-danger small"></span>
+                                </div>
+
+                                <!-- Quantity -->
+                                <div class="mb-3">
+                                    <label asp-for="@Model.NewProduct.Quantity" class="form-label fw-bold">Quantity</label>
+                                    <input asp-for="@Model.NewProduct.Quantity" class="form-control" />
+                                    <span asp-validation-for="@Model.NewProduct.Quantity" class="text-danger small"></span>
+                                </div>
+                                <!-- Current Main Image -->
+                                <div class="mb-3 text-center">
+                                    <label class="fw-bold">Current Main Image</label>
+                                    <div>
+                                        @if (!string.IsNullOrEmpty(Model.NewProduct.MainImage))
+                                        {
+                                            <img id="MainImagePreview"
+                                                 src="@($"{Helper.ImageSavedinPath}/{Model.NewProduct.MainImage}")"
+                                                 class="img-thumbnail"
+                                                 style="width:100px;height:100px;" />
+                                        }
+                                        else
+                                        {
+                                            <img id="MainImagePreview"
+                                                 src="~/images/no-image.png"
+                                                 class="img-thumbnail"
+                                                 style="width:100px;height:100px;" />
+                                        }
+                                    </div>
+                                </div>
+
+                                <!-- Change main image -->
+                                <div class="mb-3">
+                                    <label asp-for="@Model.NewProduct.MainImage" class="form-label fw-bold">Change Main Image</label>
+                                    <input type="file"
+                                           class="form-control"
+                                           id="MainImageEdit"
+                                           asp-for="@Model.NewProduct.MainImage"
+                                           name="MainImageFile"
+                                           accept="image/*" />
+                                    <span asp-validation-for="@Model.NewProduct.MainImage" class="text-danger small"></span>
+                                </div>
+
+
+                                <!-- ===================== -->
+                                <!-- EXISTING EXTRA IMAGES -->
+                                <!-- ===================== -->
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Existing Extra Images</label>
+                                    <div class="d-flex flex-wrap" style="gap: 1.5rem;">
+                                        @if (Model.NewProduct?.images != null && Model.NewProduct.images.Any())
+                                        {
+                                            foreach (var img in Model.NewProduct.images)
+                                            {
+                                                <div id="img-@img.Id" class="position-relative" style="width:100px;height:100px;">
+                                                    <img src="@($"{Helper.ImageSavedinPath}/{img.ImageUrl}")"
+                                                         class="img-thumbnail w-100 h-100"
+                                                         style="z-index:1;" />
+
+                                                    <!-- زرار الحذف -->
+                                                    <button type="button"
+                                                            class="btn btn-sm btn-danger position-absolute"
+                                                            style="top: -8px; right: -8px; border-radius: 50%;
+                                   width: 24px; height: 24px; padding: 0;
+                                   display: flex; align-items: center;
+                                   justify-content: center; z-index: 2;
+                                   font-size: 16px; line-height: 1;"
+                                                            onclick="deleteImage('@img.Id')">
+                                                        &times;
+                                                    </button>
+                                                </div>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">No extra images found.</span>
+                                        }
+                                    </div>
+                                </div>
+                                <!-- ===================== -->
+                                <!-- PREVIEW NEW IMAGES -->
+                                <!-- ===================== -->
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">New Extra Images (Preview)</label>
+                                    <div id="multiImagesPreviewEdit" class="d-flex flex-wrap"></div>
+                                </div>
+
+                                <!-- Upload new extra images -->
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Upload New Extra Images</label>
+                                    <input type="file"
+                                           class="form-control"
+                                           id="MultiImagesEdit"
+                                           name="ImagesFiles"
+                                           multiple
+                                           accept="image/*" asp-for="@Model.NewProduct.images" />
+                                    <div class="form-text">Max 7 images allowed.</div>
+                                </div>
+
+                                <!-- Category -->
+                                <div class="mb-4">
+                                    <label asp-for="@Model.NewProduct.CategoryId" class="form-label fw-bold">Category</label>
+                                    <select asp-for="@Model.NewProduct.CategoryId"
+                                            asp-items="@(new SelectList(Model.Categories ?? new List<Category>(), "Id", "Name"))"
+                                            class="form-select">
+                                    </select>
+                                    <span asp-validation-for="@Model.NewProduct.CategoryId" class="text-danger small"></span>
+                                </div>
+
+                                <!-- الأزرار -->
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+                                    <a asp-action="Index"
+                                       asp-controller="Product"
+                                       class="btn btn-outline-secondary btn-lg">
+                                        <i class="fas fa-arrow-left me-2"></i>
+                                        Back to List
+                                    </a>
+
+                                    <button type="submit"
+                                            class="btn btn-warning btn-lg">
+                                        <i class="fas fa-save me-2"></i>
+                                        Update Product
+                                    </button>
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div><!-- /card-body -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ✅ Preview Main Image
+    function previewMainImageEdit(event) {
+        const file = event.target.files[0];
+        const preview = document.getElementById("MainImagePreview");
+
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+        } else {
+            preview.src = "~/images/no-image.png"; // fallback لو المستخدم شال الاختيار
+        }
+    }
+
+    // ✅ Preview Multiple Extra Images
+    function previewMultiImagesEdit(event) {
+        const container = document.getElementById("multiImagesPreviewEdit");
+        container.innerHTML = "";
+        const files = event.target.files;
+        if (!files) return;
+
+        // limit to 7 files (frontend check)
+        if (files.length > 7) {
+            alert("You can select up to 7 images only.");
+            event.target.value = ""; // clear selection
+            return;
+        }
+
+        for (let i = 0; i < files.length; i++) {
+            const img = document.createElement("img");
+            img.src = URL.createObjectURL(files[i]);
+            img.classList.add("img-thumbnail", "m-1");
+            img.style.width = "100px";
+            img.style.height = "100px";
+            container.appendChild(img);
+        }
+    }
+
+    // ✅ Event bindings
+    document.getElementById("MainImageEdit")?.addEventListener("change", previewMainImageEdit);
+    document.getElementById("MultiImagesEdit")?.addEventListener("change", previewMultiImagesEdit);
+
+    // ✅ Show validation summary if exists
+    document.addEventListener("DOMContentLoaded", function () {
+        const summary = document.querySelector("[asp-validation-summary]");
+        if (summary && summary.innerHTML.trim()) summary.style.display = "block";
+    });
+</script>
+
+@section Scripts {
+    <script>
+        tinymce.init({
+            selector: '#summary-editor-edit, #full-editor-edit',
+            height: 250,
+            menubar: false,
+            plugins: [
+                'advlist autolink lists link charmap preview anchor',
+                'searchreplace visualblocks code fullscreen',
+                'insertdatetime media table paste code help wordcount'
+            ],
+            toolbar: 'undo redo | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link media | preview',
+            branding: false,
+            placeholder: "Write a description..."
+        });
+    </script>
+    <script>
+        function deleteImage(id) {
+            Swal.fire({
+                title: "Are You Sure",
+                text: "You can't undo this!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Yes, delete it!"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: `/Admin/Product/DeleteImage?id=${id}`,
+                        type: 'POST',
+                        success: function (response) {
+                            Swal.fire(
+                                'Deleted!',
+                                'Your Image has been deleted.',
+                                'success'
+                            ).then(() => {
+                                location.reload(); // Reload table after delete
+                            });
+                        },
+                        error: function () {
+                            Swal.fire(
+                                'Error!',
+                                'There was a problem deleting the Image.',
+                                'error'
+                            );
+                        }
+                    });
+                }
+            });
+        }
+    </script>
+}
+

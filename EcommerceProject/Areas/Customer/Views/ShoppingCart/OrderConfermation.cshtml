@@ -1,0 +1,41 @@
+﻿@model Guid
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card shadow-lg border-0 rounded-3 text-center">
+                <div class="card-body p-5">
+                    <!-- Success Icon -->
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                    </div>
+
+                    <!-- Title -->
+                    <h2 class="fw-bold text-success">Order Confirmed</h2>
+                    <p class="text-muted mb-4">Thank you for your purchase!</p>
+
+                    <hr class="my-4" />
+
+                    <!-- Order Number -->
+                    <h4 class="mb-3">Your Order Number:</h4>
+                    <div class="p-3 bg-light border rounded">
+                        <span class="fw-bold text-primary" style="font-size: 1.2rem;">
+                            @Model
+                        </span>
+                    </div>
+
+                    <!-- Success Message -->
+                    <p class="mt-4 mb-0" style="color: #155724;">
+                        Your order has been successfully placed.
+                    </p>
+
+                    <!-- Button -->
+                    <a asp-action="Index" asp-controller="Home" asp-area="Customer" class="btn btn-success mt-4 px-4">
+                        <i class="fas fa-home me-2"></i>Return to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

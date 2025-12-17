@@ -1,0 +1,155 @@
+﻿@inject UserManager<ApplicationUser> _userManager
+@inject SignInManager<ApplicationUser> _signInManager
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>@ViewData["Title"] - Admin Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="~/Admin/plugins/fontawesome-free/css/all.min.css">
+    <!-- AdminLTE -->
+    <link rel="stylesheet" href="~/Admin/css/adminlte.min.css">
+    <!-- Toastr -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet" />
+    <!-- DataTables -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.css" />
+    <!-- SweetAlert2 -->
+    <link rel="stylesheet" href="~/Admin/plugins/sweetalert2/sweetalert2.min.css" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<!-- ✅ المهم هنا -->
+<body class="hold-transition layout-top-nav">
+
+    <div class="wrapper">
+
+        <!-- ✅ Navbar علوي -->
+        <nav class="main-header navbar navbar-expand-md navbar-dark bg-dark">
+            <div class="container">
+
+                <!-- Logo -->
+                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="navbar-brand">
+                    <b>Admin Panel</b>
+                </a>
+
+                <!-- Mobile button -->
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Menu -->
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <ul class="navbar-nav mr-auto">
+
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="nav-link">
+                                Dashboard
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="nav-link">
+                                Categories
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="Order" asp-action="Index" class="nav-link">
+                                Orders
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="Product" asp-action="Index" class="nav-link">
+                                Products
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a asp-area="Admin" asp-controller="User" asp-action="Index" class="nav-link">
+                                Users
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-area="Customer" asp-controller="Home" asp-action="Index" class="nav-link">
+                                Customer Area
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- User area -->
+                    <ul class="navbar-nav ml-auto">
+                        @if (_signInManager.IsSignedIn(User))
+                        {
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
+                                    <i class="fas fa-user-circle"></i>
+                                    @((await _userManager.GetUserAsync(User)).FirstName)
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <form asp-area="Identity" asp-page="/Account/Logout" method="post">
+                                        <button type="submit" class="dropdown-item text-danger">
+                                            <i class="fas fa-sign-out-alt"></i> Logout
+                                        </button>
+                                    </form>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ✅ Content -->
+        <div class="content-wrapper">
+            <div class="container pt-4">
+
+                <!-- Header -->
+                <section class="content-header">
+                    <h1>@ViewBag.PageTitle</h1>
+                    <partial name="_Toaster" />
+                </section>
+
+                <!-- Main content -->
+                <section class="content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">@ViewBag.CardTitle</h3>
+                        </div>
+
+                        <div class="card-body">
+                            @RenderBody()
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="main-footer text-center">
+            <strong>Copyright &copy; @DateTime.Now.Year</strong>
+        </footer>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/Admin/plugins/jquery/jquery.min.js"></script>
+    <script src="~/Admin/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/Admin/js/adminlte.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="~/Admin/plugins/sweetalert2/sweetalert2.all.min.js"></script>
+
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.js"></script>
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

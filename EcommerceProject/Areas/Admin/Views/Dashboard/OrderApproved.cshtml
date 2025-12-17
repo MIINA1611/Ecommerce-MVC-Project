@@ -1,0 +1,52 @@
+﻿@model IEnumerable<OrderHeader>
+@using System.Web
+
+@{
+    ViewBag.PageTitle = "Order Management";
+    ViewBag.CardTitle = "Order List";
+    ViewData["Title"] = "Orders";
+}
+
+<div class="table-responsive">
+    <table id="tableOrdersDetail" class="table table-bordered table-striped table-hover">
+        <thead class="thead-dark">
+            <tr>
+                <th>Order Id</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>User Phone Number</th>
+                <th>User Email</th>
+                <th>Total Priced</th>
+                <th>Order Status</th>
+                <th style="width: 120px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                            <tr>
+                            <td>@item.Id</td>
+                                <td>@item.FirstName</td>
+                                <td>@item.LastName</td>
+                                <td>@item.PhoneNumber</td>
+                                <td>@item.ApplicationUser.Email</td>
+                                <td>@item.TotalPriced</td>
+                                <td>@item.OrderStatus</td>
+                                <td>
+                                    <div class="btn-group" role="group">               
+                                            <a type="button" class="btn btn-sm btn-info" asp-controller="Order" asp-area="Admin" asp-action="DetailsOrOrder" asp-route-Id="@item.Id"
+                                                     title="Details">
+                                                <i class="fas fa-info"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+            <script src="/Modules/OrderDetail.js"></script>
+}

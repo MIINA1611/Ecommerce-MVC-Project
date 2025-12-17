@@ -1,0 +1,171 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Backend dotnet\\EcommerceProject\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{68A1803B-1981-46AC-9F07-B7757C498BE0}|EcommerceProject\\EcommerceProject.csproj|d:\\backend dotnet\\ecommerceproject\\ecommerceproject\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{68A1803B-1981-46AC-9F07-B7757C498BE0}|EcommerceProject\\EcommerceProject.csproj|solutionrelative:ecommerceproject\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C784A4F9-B10A-4D21-8FB1-7B355E2A76D1}|myShop.Infurastructure\\myShop.Infurastructure.csproj|d:\\backend dotnet\\ecommerceproject\\myshop.infurastructure\\initialize\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C784A4F9-B10A-4D21-8FB1-7B355E2A76D1}|myShop.Infurastructure\\myShop.Infurastructure.csproj|solutionrelative:myshop.infurastructure\\initialize\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68A1803B-1981-46AC-9F07-B7757C498BE0}|EcommerceProject\\EcommerceProject.csproj|d:\\backend dotnet\\ecommerceproject\\ecommerceproject\\areas\\customer\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{68A1803B-1981-46AC-9F07-B7757C498BE0}|EcommerceProject\\EcommerceProject.csproj|solutionrelative:ecommerceproject\\areas\\customer\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0846C9C7-FC1C-4FDE-8F18-2B5E6E6A2C4F}|myShop.Domain\\myShop.Domain.csproj|d:\\backend dotnet\\ecommerceproject\\myshop.domain\\models\\stripedata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0846C9C7-FC1C-4FDE-8F18-2B5E6E6A2C4F}|myShop.Domain\\myShop.Domain.csproj|solutionrelative:myshop.domain\\models\\stripedata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C784A4F9-B10A-4D21-8FB1-7B355E2A76D1}|myShop.Infurastructure\\myShop.Infurastructure.csproj|d:\\backend dotnet\\ecommerceproject\\myshop.infurastructure\\repository\\implementation\\emailsender.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C784A4F9-B10A-4D21-8FB1-7B355E2A76D1}|myShop.Infurastructure\\myShop.Infurastructure.csproj|solutionrelative:myshop.infurastructure\\repository\\implementation\\emailsender.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68A1803B-1981-46AC-9F07-B7757C498BE0}|EcommerceProject\\EcommerceProject.csproj|d:\\backend dotnet\\ecommerceproject\\ecommerceproject\\areas\\customer\\controllers\\shoppingcartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{68A1803B-1981-46AC-9F07-B7757C498BE0}|EcommerceProject\\EcommerceProject.csproj|solutionrelative:ecommerceproject\\areas\\customer\\controllers\\shoppingcartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C784A4F9-B10A-4D21-8FB1-7B355E2A76D1}|myShop.Infurastructure\\myShop.Infurastructure.csproj|d:\\backend dotnet\\ecommerceproject\\myshop.infurastructure\\migrations\\20250922222224_initialstatusofcategory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C784A4F9-B10A-4D21-8FB1-7B355E2A76D1}|myShop.Infurastructure\\myShop.Infurastructure.csproj|solutionrelative:myshop.infurastructure\\migrations\\20250922222224_initialstatusofcategory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68A1803B-1981-46AC-9F07-B7757C498BE0}|EcommerceProject\\EcommerceProject.csproj|d:\\backend dotnet\\ecommerceproject\\ecommerceproject\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{68A1803B-1981-46AC-9F07-B7757C498BE0}|EcommerceProject\\EcommerceProject.csproj|solutionrelative:ecommerceproject\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68A1803B-1981-46AC-9F07-B7757C498BE0}|EcommerceProject\\EcommerceProject.csproj|d:\\backend dotnet\\ecommerceproject\\ecommerceproject\\areas\\admin\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{68A1803B-1981-46AC-9F07-B7757C498BE0}|EcommerceProject\\EcommerceProject.csproj|solutionrelative:ecommerceproject\\areas\\admin\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 328,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DBInitializer.cs",
+              "DocumentMoniker": "D:\\Backend dotnet\\EcommerceProject\\myShop.Infurastructure\\Initialize\\DBInitializer.cs",
+              "RelativeDocumentMoniker": "myShop.Infurastructure\\Initialize\\DBInitializer.cs",
+              "ToolTip": "D:\\Backend dotnet\\EcommerceProject\\myShop.Infurastructure\\Initialize\\DBInitializer.cs",
+              "RelativeToolTip": "myShop.Infurastructure\\Initialize\\DBInitializer.cs",
+              "ViewState": "AgIAAAMAAAD4KzMzMzMbwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-15T14:11:11.823Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\Backend dotnet\\EcommerceProject\\EcommerceProject\\Areas\\Customer\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "EcommerceProject\\Areas\\Customer\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\Backend dotnet\\EcommerceProject\\EcommerceProject\\Areas\\Customer\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "EcommerceProject\\Areas\\Customer\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAIcAAACAnJmZmVkwwKAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-15T00:19:46.832Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Backend dotnet\\EcommerceProject\\EcommerceProject\\Program.cs",
+              "RelativeDocumentMoniker": "EcommerceProject\\Program.cs",
+              "ToolTip": "D:\\Backend dotnet\\EcommerceProject\\EcommerceProject\\Program.cs",
+              "RelativeToolTip": "EcommerceProject\\Program.cs",
+              "ViewState": "AgIAADEAAAAAoJmZmZkKwCAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-15T00:19:31.817Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "EmailSender.cs",
+              "DocumentMoniker": "D:\\Backend dotnet\\EcommerceProject\\myShop.Infurastructure\\Repository\\Implementation\\EmailSender.cs",
+              "RelativeDocumentMoniker": "myShop.Infurastructure\\Repository\\Implementation\\EmailSender.cs",
+              "ToolTip": "D:\\Backend dotnet\\EcommerceProject\\myShop.Infurastructure\\Repository\\Implementation\\EmailSender.cs",
+              "RelativeToolTip": "myShop.Infurastructure\\Repository\\Implementation\\EmailSender.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-13T22:32:10.27Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "20250922222224_InitialStatusOfCategory.cs",
+              "DocumentMoniker": "D:\\Backend dotnet\\EcommerceProject\\myShop.Infurastructure\\Migrations\\20250922222224_InitialStatusOfCategory.cs",
+              "RelativeDocumentMoniker": "myShop.Infurastructure\\Migrations\\20250922222224_InitialStatusOfCategory.cs",
+              "ToolTip": "D:\\Backend dotnet\\EcommerceProject\\myShop.Infurastructure\\Migrations\\20250922222224_InitialStatusOfCategory.cs",
+              "RelativeToolTip": "myShop.Infurastructure\\Migrations\\20250922222224_InitialStatusOfCategory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-13T22:32:03.015Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "StripeData.cs",
+              "DocumentMoniker": "D:\\Backend dotnet\\EcommerceProject\\myShop.Domain\\Models\\StripeData.cs",
+              "RelativeDocumentMoniker": "myShop.Domain\\Models\\StripeData.cs",
+              "ToolTip": "D:\\Backend dotnet\\EcommerceProject\\myShop.Domain\\Models\\StripeData.cs",
+              "RelativeToolTip": "myShop.Domain\\Models\\StripeData.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-13T22:31:56.171Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\Backend dotnet\\EcommerceProject\\EcommerceProject\\appsettings.json",
+              "RelativeDocumentMoniker": "EcommerceProject\\appsettings.json",
+              "ToolTip": "D:\\Backend dotnet\\EcommerceProject\\EcommerceProject\\appsettings.json",
+              "RelativeToolTip": "EcommerceProject\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-13T22:30:53.283Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ShoppingCartController.cs",
+              "DocumentMoniker": "D:\\Backend dotnet\\EcommerceProject\\EcommerceProject\\Areas\\Customer\\Controllers\\ShoppingCartController.cs",
+              "RelativeDocumentMoniker": "EcommerceProject\\Areas\\Customer\\Controllers\\ShoppingCartController.cs",
+              "ToolTip": "D:\\Backend dotnet\\EcommerceProject\\EcommerceProject\\Areas\\Customer\\Controllers\\ShoppingCartController.cs",
+              "RelativeToolTip": "EcommerceProject\\Areas\\Customer\\Controllers\\ShoppingCartController.cs",
+              "ViewState": "AgIAALEAAAAAAAAAAAAAwNYAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-13T13:16:22.354Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "OrderController.cs",
+              "DocumentMoniker": "D:\\Backend dotnet\\EcommerceProject\\EcommerceProject\\Areas\\Admin\\Controllers\\OrderController.cs",
+              "RelativeDocumentMoniker": "EcommerceProject\\Areas\\Admin\\Controllers\\OrderController.cs",
+              "ToolTip": "D:\\Backend dotnet\\EcommerceProject\\EcommerceProject\\Areas\\Admin\\Controllers\\OrderController.cs",
+              "RelativeToolTip": "EcommerceProject\\Areas\\Admin\\Controllers\\OrderController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-13T13:15:26.217Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+D:\Backend dotnet\EcommerceProject\myShop.Infurastructure\bin\Debug\net8.0\myShop.Infurastructure.deps.json
+D:\Backend dotnet\EcommerceProject\myShop.Infurastructure\bin\Debug\net8.0\myShop.Infurastructure.runtimeconfig.json
+D:\Backend dotnet\EcommerceProject\myShop.Infurastructure\bin\Debug\net8.0\myShop.Infurastructure.dll
+D:\Backend dotnet\EcommerceProject\myShop.Infurastructure\bin\Debug\net8.0\myShop.Infurastructure.pdb
+D:\Backend dotnet\EcommerceProject\myShop.Infurastructure\bin\Debug\net8.0\myShop.Domain.dll
+D:\Backend dotnet\EcommerceProject\myShop.Infurastructure\bin\Debug\net8.0\myShop.Domain.pdb
+D:\Backend dotnet\EcommerceProject\myShop.Infurastructure\obj\Debug\net8.0\myShop.Infurastructure.csproj.AssemblyReference.cache
+D:\Backend dotnet\EcommerceProject\myShop.Infurastructure\obj\Debug\net8.0\myShop.Infurastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\Backend dotnet\EcommerceProject\myShop.Infurastructure\obj\Debug\net8.0\myShop.Infurastructure.AssemblyInfoInputs.cache
+D:\Backend dotnet\EcommerceProject\myShop.Infurastructure\obj\Debug\net8.0\myShop.Infurastructure.AssemblyInfo.cs
+D:\Backend dotnet\EcommerceProject\myShop.Infurastructure\obj\Debug\net8.0\myShop.Infurastructure.csproj.CoreCompileInputs.cache
+D:\Backend dotnet\EcommerceProject\myShop.Infurastructure\obj\Debug\net8.0\myShop.I.4F5B0A9C.Up2Date
+D:\Backend dotnet\EcommerceProject\myShop.Infurastructure\obj\Debug\net8.0\myShop.Infurastructure.dll
+D:\Backend dotnet\EcommerceProject\myShop.Infurastructure\obj\Debug\net8.0\refint\myShop.Infurastructure.dll
+D:\Backend dotnet\EcommerceProject\myShop.Infurastructure\obj\Debug\net8.0\myShop.Infurastructure.pdb
+D:\Backend dotnet\EcommerceProject\myShop.Infurastructure\obj\Debug\net8.0\myShop.Infurastructure.genruntimeconfig.cache
+D:\Backend dotnet\EcommerceProject\myShop.Infurastructure\obj\Debug\net8.0\ref\myShop.Infurastructure.dll

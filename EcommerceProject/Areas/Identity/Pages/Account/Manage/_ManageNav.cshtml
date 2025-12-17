@@ -1,0 +1,44 @@
+﻿@inject SignInManager<ApplicationUser> SignInManager
+
+@{
+    // التحقق هل فيه تسجيل دخول خارجي (جوجل - فيسبوك - الخ)
+    var hasExternalLogins = (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
+}
+
+<div class="card shadow-sm">
+    <!-- عنوان القائمة -->
+    <div class="card-header bg-primary text-white fw-bold">
+        ⚙️ Account Settings
+    </div>
+
+    <!-- روابط القائمة -->
+    <div class="list-group list-group-flush">
+        <a class="list-group-item list-group-item-action @ManageNavPages.IndexNavClass(ViewContext)"
+           id="profile" asp-page="./Index">
+            👤 Profile
+        </a>
+
+        <a class="list-group-item list-group-item-action @ManageNavPages.EmailNavClass(ViewContext)"
+           id="email" asp-page="./Email">
+            ✉️ Email
+        </a>
+
+        <a class="list-group-item list-group-item-action @ManageNavPages.ChangePasswordNavClass(ViewContext)"
+           id="change-password" asp-page="./ChangePassword">
+            🔑 Password
+        </a>
+
+        @if (hasExternalLogins)
+        {
+            <a class="list-group-item list-group-item-action @ManageNavPages.ExternalLoginsNavClass(ViewContext)"
+               id="external-login" asp-page="./ExternalLogins">
+                🌐 External Logins
+            </a>
+        }
+
+        <a class="list-group-item list-group-item-action @ManageNavPages.PersonalDataNavClass(ViewContext)"
+           id="personal-data" asp-page="./PersonalData">
+            📂 Personal Data
+        </a>
+    </div>
+</div>

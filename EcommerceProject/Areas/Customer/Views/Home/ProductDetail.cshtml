@@ -1,0 +1,246 @@
+﻿@model ProductVM
+
+<!-- Shop Detail Start -->
+<form method="post" asp-action="Addtocart">
+    <input type="hidden" asp-for="NewProduct.Id" hidden />
+    <div class="container-fluid pb-5">
+        <div class="row px-xl-5">
+
+            <!-- 🖼️ صور المنتج -->
+            <div class="col-lg-5 mb-30">
+                <div id="product-carousel" class="carousel slide" data-ride="carousel">
+                    <div class="carousel-inner bg-light">
+
+                        <!-- ✅ الصورة الرئيسية -->
+                        <div class="carousel-item active">
+                            <img class="product-detail-img"
+                                 src="~/ProductImages/@Model.NewProduct.MainImage"
+                                 alt="@Model.NewProduct.Name">
+                        </div>
+
+                        <!-- ✅ باقي الصور -->
+                        @if (Model.NewProduct.images != null && Model.NewProduct.images.Any() && Model.NewProduct.CurrentStatus != (int)Helper.CurrentStatusOfProduct.Hiden)
+                        {
+                            foreach (var img in Model.NewProduct.images)
+                            {
+                                <div class="carousel-item">
+                                    <img class="product-detail-img"
+                                         src="~/ProductImages/@img.ImageUrl"
+                                         alt="@Model.NewProduct.Name">
+                                </div>
+                            }
+                        }
+
+                    </div>
+
+                    <!-- أزرار التنقل -->
+                    <a class="carousel-control-prev" href="#product-carousel" data-slide="prev">
+                        <i class="fa fa-2x fa-angle-left text-dark"></i>
+                    </a>
+                    <a class="carousel-control-next" href="#product-carousel" data-slide="next">
+                        <i class="fa fa-2x fa-angle-right text-dark"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- تفاصيل المنتج -->
+            <div class="col-lg-7 h-auto mb-30">
+                <div class="h-100 bg-light p-4 d-flex flex-column justify-content-center align-items-center text-center">
+
+                    <!-- اسم المنتج -->
+                    <h3 class="text-break mb-3">@Model.NewProduct.Name</h3>
+
+                    <!-- السعر -->
+                    <h3 class="font-weight-semi-bold mb-4 text-success">$@(Model.NewProduct.Price)</h3>
+
+                    <!-- الوصف -->
+                    <p class="mb-4 text-muted text-justify">@Html.Raw(Model.NewProduct.SummaryDescription)</p>
+
+                    <!-- الكمية + زرار كارت -->
+                    <div class="d-flex align-items-center mb-4 pt-2">
+                        <div class="input-group quantity mr-3" style="width: 130px;">
+                            <div class="input-group-prepend">
+                                <button type="button" class="btn btn-primary btn-minus">
+                                    <i class="fa fa-minus"></i>
+                                </button>
+                            </div>
+
+                            <input asp-for="@Model.NewProduct.Count"
+                                   type="number"
+                                   class="form-control bg-secondary border-0 text-center"
+                                   value="@Model.NewProduct.Count" />
+
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-primary btn-plus">
+                                    <i class="fa fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- ✅ اللون اتغير هنا فقط -->
+                        <button class="btn btn-primary px-4" type="submit">
+                            <i class="fa fa-shopping-cart mr-1"></i> Add To Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</form>
+
+<!-- ✅ تبويب Description -->
+<div class="container-fluid px-xl-5">
+    <div class="bg-light p-30 mt-4">
+        <div class="nav nav-tabs mb-4">
+            <a class="nav-item nav-link text-dark active" data-toggle="tab" href="#tab-pane-1">Description</a>
+        </div>
+
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="tab-pane-1">
+                <h4 class="mb-3">Product Description</h4>
+                <p>@Html.Raw(Model.NewProduct.FullDescription)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CSS لتثبيت حجم الصورة -->
+<style>
+    .product-detail-img {
+        width: 100%;
+        height: 500px;
+        object-fit: contain;
+        background-color: #fff;
+        padding: 10px;
+        border-radius: 8px;
+    }
+</style>
+
+<!-- Products Start -->
+<div class="container-fluid py-5">
+    <h2 class="section-title position-relative text-uppercase mx-xl-5 mb-4">
+        <span class="bg-secondary pr-3">You May Also Like</span>
+    </h2>
+
+    <style>
+        .product-item {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            overflow: hidden;
+            border-radius: 10px;
+            background: none;
+            border: none;
+            box-shadow: none;
+            padding: 10px;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+            .product-item:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+            }
+
+        .product-img {
+            height: 250px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff;
+            margin-bottom: 12px;
+        }
+
+            .product-img img {
+                max-height: 100%;
+                max-width: 100%;
+                object-fit: contain;
+            }
+
+        .product-action {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .product-img:hover .product-action {
+            opacity: 1;
+        }
+
+        .product-name {
+            min-height: 3.6em;
+            line-height: 1.2em;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            text-overflow: ellipsis;
+            font-size: 15px;
+            font-weight: 500;
+            color: #111;
+            text-align: left;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #111;
+        }
+
+        .product-oldprice {
+            font-size: 13px;
+            color: #999;
+            margin-left: 5px;
+            text-decoration: line-through;
+        }
+
+        .rating-stars i {
+            color: #ffa41c;
+        }
+    </style>
+
+    <div class="row px-xl-5">
+        <div class="col">
+            <div class="owl-carousel related-carousel">
+                @foreach (var item in Model.Products)
+                {
+                    if (!item.Id.Equals(Model.NewProduct.Id))
+                    {
+                        <div class="product-item">
+                            <div class="product-img position-relative">
+                                <img src="~/ProductImages/@item.MainImage" alt="@item.Name">
+                                <div class="product-action">
+                                    <a class="btn btn-outline-dark btn-square" asp-action="DisplayCart" asp-controller="ShoppingCart">
+                                        <i class="fa fa-shopping-cart"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="py-2">
+                                <a class="product-name text-decoration-none"
+                                   asp-action="Details"
+                                   asp-area="Customer"
+                                   asp-controller="Home"
+                                   asp-route-id="@item.Id">
+                                    @item.Name
+                                </a>
+                                <div class="d-flex align-items-baseline">
+                                    <span class="product-price">$@item.Price</span>
+                                    <span class="product-oldprice">$@item.DiscountPrice</span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Products End -->
